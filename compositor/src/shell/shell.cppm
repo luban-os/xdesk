@@ -44,9 +44,10 @@ bool chinese(const std::map<std::string, std::string>& env);
 // one), its size and areas given in logical pixels.
 inline constexpr int kTitleHeight = 26;
 draw::Image title_bar(draw::Fonts* fonts, const Theme& t, std::string_view title, int width, bool active, bool close_hover,
-                      double scale = 1);
-// Its close button, in the bar's pixels.
+                      double scale = 1, bool maximize_hover = false);
+// Its close button and its maximize button (left of it), in the bar's pixels.
 draw::Rect close_button(int width);
+draw::Rect maximize_button(int width);
 
 // ── the panel ────────────────────────────────────────────────────────
 
@@ -61,7 +62,7 @@ struct PanelState {
     bool zh { false };
 };
 
-enum class Target { none, launcher, workspace, overview };
+enum class Target { none, launcher, workspace, overview, item };
 struct Area {
     draw::Rect rect;                // output pixels
     Target target { Target::none };
@@ -113,5 +114,49 @@ private:
     std::vector<const apps::App*> results_;
     std::vector<draw::Rect> rows_;      // where the shown results were drawn
 };
+
+// ── overlays (design 2026-10-19 §16.3, §17.5, §18.1) ────────────────
+
+// A window in a picture of an arrangement: its frame, where it would be.
+struct Thumb {
+    draw::Rect rect;                // output pixels
+    std::string title;
+    bool focused { false };
+};
+struct ChooserCard {
+    std::string label;              // "Tile", "平铺"...
+    std::vector<Thumb> windows;     // the shown workspace, laid out so
+};
+// Super+m: the arrangements as cards, each the workspace laid out that way
+// (what choosing it gives), `selected` lit. Its areas are the cards (item).
+Picture chooser(draw::Fonts* ui, const Theme& t, const std::vector<ChooserCard>& cards, std::size_t selected, int width, int height,
+                bool zh, double scale = 1);
+// Super+Tab: the windows, the most recent first; areas are the rows.
+Picture switcher(draw::Fonts* ui, const Theme& t, const std::vector<std::string>& names, std::size_t selected, int width, int height,
+                 bool zh, double scale = 1);
+// Super+/: the keys that mean something here, a line each.
+struct SheetRow {
+    std::string keys;
+    std::string what;
+};
+Picture sheet(draw::Fonts* ui, draw::Fonts* big, const Theme& t, std::string_view title, const std::vector<SheetRow>& rows, int width,
+              int height, bool zh, double scale = 1);
+// A window's menu at (x, y): its items (areas, by index); a separator has no area.
+struct MenuEntry {
+    std::string label;
+    bool checked { false };
+    bool separator { false };
+};
+Picture menu(draw::Fonts* ui, const Theme& t, const std::vector<MenuEntry>& items, double x, double y, int width, int height,
+             double scale = 1);
+// Sizes offered for a window dropped as a column (design 2026-10-19 §17.9):
+// chips at (x, y), `selected` lit (none: npos); areas by index.
+Picture sizes(draw::Fonts* ui, const Theme& t, const std::vector<std::string>& labels, std::size_t selected, double x, double y,
+              int width, int height, double scale = 1);
+// The maximize button's layouts (§17.10), small pictures of them below
+// (x, y): halves, 2/3 and 1/3, one and two, thirds; areas by index.
+Picture layouts(const Theme& t, double x, double y, int width, int height, double scale = 1);
+// A line said for a while at the bottom (the first time: what the keys are).
+Picture hint(draw::Fonts* ui, const Theme& t, std::string_view text, int width, int height, double scale = 1);
 
 }  // namespace xdesk::shell
