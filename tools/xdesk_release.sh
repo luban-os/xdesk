@@ -9,16 +9,16 @@
 # libraries -- and is otherwise an ordinary glibc program: its loader the
 # system's path, no RPATH. The index package (xim:xdesk) depends on the
 # index's glibc and gcc-runtime; an install patches it onto them and adds
-# libexec/lib to its RPATH. The sessions it is (classic, canvas) are in
-# share/wayland-sessions.
+# libexec/lib to its RPATH. Its sessions (xdesk; classic and canvas, the names
+# of before) are in share/wayland-sessions.
 #
-#   tools/xdesk_release.sh [binary]   # default: the newest dist build
+#   luban/tools/xdesk_release.sh [binary]   # default: the newest dist build
 #
 # Needs patchelf (xlings install patchelf; CI: tools/ci/xlings_tools.sh patchelf).
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-project="$(cd "$here/.." && pwd)"
+project="$(cd "$here/../.." && pwd)"
 fail() { echo "[xdesk] $*" >&2; exit 1; }
 
 version="$(sed -n 's/.*VERSION = "\([^"]*\)".*/\1/p' "$project/src/core/config.cppm" | head -1)"
@@ -58,10 +58,11 @@ for lib in $private; do
 done
 
 # What it may need: glibc's, libgcc's and libstdc++'s (the index's glibc and
-# gcc-runtime) and the libraries it carries. Anything else is a dependency
-# nobody declared.
+# gcc-runtime), the GPU's -- EGL, GLES, GBM, the system's graphics stack
+# (xim:graphics: glvnd and Mesa; design 2026-10-20 WuXian §7.4) -- and the
+# libraries it carries. Anything else is a dependency nobody declared.
 allowed="libc.so.6 libm.so.6 libdl.so.2 libpthread.so.0 librt.so.1 ld-linux-x86-64.so.2 ld-linux-aarch64.so.1
-libgcc_s.so.1 libstdc++.so.6 $private"
+libgcc_s.so.1 libstdc++.so.6 libEGL.so.1 libGLESv2.so.2 libgbm.so.1 $private"
 for f in "$out/bin/xdesk" "$out"/libexec/lib/*; do
   for lib in $(readelf -d "$f" | awk '/NEEDED/ { gsub(/[\[\]]/, "", $NF); print $NF }'); do
     grep -qw -- "$lib" <<<"$allowed" || fail "$(basename "$f") needs $lib, which its recipe does not declare"
@@ -72,7 +73,7 @@ readelf -l "$out/bin/xdesk" | grep -q "interpreter: $loader" || fail "the loader
 
 cp "$project"/luban/xdesk/app/share/wayland-sessions/*.desktop "$out/share/wayland-sessions/"
 cp "$project"/luban/xdesk/app/share/applications/*.desktop "$out/share/applications/"
-# The profiles' defaults (xdesk.config reads them from $XDG_DATA_DIRS/xdesk).
+# Its settings' defaults (xdesk.config reads them from $XDG_DATA_DIRS/xdesk).
 cp "$project"/luban/xdesk/app/share/xdesk/*.ini "$out/share/xdesk/"
 
 # Fonts of its own, so it has text in any root (a root's share/fonts is the
