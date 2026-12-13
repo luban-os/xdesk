@@ -12,11 +12,11 @@ main = "src/main.cpp"
 
 [dependencies]
 xdesk-compositor = { path = "../compositor" }
-opensal          = { path = "../../../base/specs/opensal" }
+opensal.opensal          = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
 xdesk-base       = { path = "../base" }
 mcpplibs.os      = "0.4.14"
-luban.telemetry        = { path = "../../../base/libs/telemetry" }
-luban.xbus             = { path = "../../../base/services/xbus" }
+luban.telemetry        = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
+luban.xbus             = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
 
 [build]
 # What wlroots' package links and xdesk does not call stays out of NEEDED

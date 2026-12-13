@@ -25,12 +25,12 @@ kind = "lib"
 [dependencies]
 xdesk-base   = { path = "../base" }
 mcpplibs.os = "0.4.14"
-luban.i18n = { path = "../../../base/libs/i18n" }
+luban.i18n = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
 xdesk-layout = { path = "../layout" }
-opensal    = { path = "../../../base/specs/opensal" }
-openbus    = { path = "../../../base/specs/openbus" }
-luban.telemetry  = { path = "../../../base/libs/telemetry" }
-luban.xbus       = { path = "../../../base/services/xbus" }
+opensal.opensal    = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
+openbus.openbus    = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
+luban.telemetry  = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
+luban.xbus       = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
 # xdesk.draw's text: stable releases (libraries no user meets).
 compat.freetype = "2.13.3"
 compat.harfbuzz = "14.3.0"

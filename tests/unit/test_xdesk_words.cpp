@@ -1,7 +1,5 @@
-// xdesk's words through base's i18n (base/libs/i18n): the desktop's text is
-// its English, each word it shows has its Chinese, the catalogues check
-// clean, and xlings' words go through the same mechanism (xlings.i18n is
-// the kit with xlings' default domain).
+// xdesk's words through base's i18n (luban.i18n): the desktop's text is its English, each word it
+// shows has its Chinese, and the catalogues check clean.
 import luban.testkit;
 import std;
 import luban.i18n;
@@ -21,9 +19,11 @@ UTest XdeskWords__EveryWordTheDesktopShowsHasItsChineseAndTheCataloguesCheckClea
     for (const auto& e : luban::i18n::catalogue("xdesk", "zh")) zh.emplace(e.key);
     const std::regex call(R"re(luban::i18n::trf?\(\s*"((?:[^"\\]|\\.)*)")re");
     std::vector<std::string> missing;
-    const auto root = fs::current_path() / "luban" / "xdesk";
-    expect(fatal(static_cast<bool>(fs::exists(root)))) << "run from the repository's root";
+    const auto root = fs::current_path();
+    expect(fatal(static_cast<bool>(fs::exists(root / "compositor")))) << "run from the repository's root";
     for (const auto& e : fs::recursive_directory_iterator(root)) {
+        const auto top = *e.path().lexically_relative(root).begin();
+        if (top == "tests" || top == "target" || top == ".git") continue;
         if (!e.is_regular_file() || (e.path().extension() != ".cpp" && e.path().extension() != ".cppm")) continue;
         std::ifstream in(e.path());
         const std::string text((std::istreambuf_iterator<char>(in)), {});

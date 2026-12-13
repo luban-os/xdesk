@@ -20,7 +20,7 @@ version   = "0.1.0"
 kind = "lib"
 
 [dependencies]
-luban.i18n = { path = "../../../base/libs/i18n" }
+luban.i18n = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
 
 [build]
 sources = ["src/apps/*.cpp*", "src/config/*.cpp*", "src/scenes/*.cpp*", "src/words/*.cpp*"]
