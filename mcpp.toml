@@ -27,6 +27,6 @@ nlohmann.json  = "3.12.0"
 openwx         = { path = "openwx" }
 xdesk-base     = { path = "base" }
 xdesk-layout   = { path = "layout" }
-# base, by its branch until it is released (D75)
-luban.i18n    = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
-luban.testkit = { git = "https://github.com/luban-os/base.git", branch = "eco/split" }
+# base, by a commit of its main (D84)
+luban.i18n    = { git = "https://github.com/luban-os/base.git", rev = "e331486f8d80ee89e004a78f43ee8ed750f97d10" }
+luban.testkit = { git = "https://github.com/luban-os/base.git", rev = "e331486f8d80ee89e004a78f43ee8ed750f97d10" }
