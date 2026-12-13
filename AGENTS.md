@@ -11,4 +11,5 @@
 - **Words** go through `luban.i18n`; every word the desktop shows has its Chinese (tests/unit).
 - **Tests** are mcpplibs.mtest programs (`tests/unit`) with `clause{"ID"}` over `tests/ledgers/`.
 - **Privacy**: nothing identifies a person (`tools/lint.sh`).
-- Commits: `<type>(<scope>): <description>`; CI passes on Linux (x86_64, aarch64), macOS and Windows.
+- Commits: `<type>(<scope>): <description>`; CI passes on Linux x86_64, macOS and Windows (aarch64 when xim:mesa has an aarch64
+  artifact).
