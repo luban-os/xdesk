@@ -62,9 +62,10 @@ jobs:
           mtest --version
 
       # The program and its compositor are wlroots' (Linux); the core and its tests are every system's.
+      # Every package: the window and cursor-make have no test that builds them.
       - name: Build the desktop
         if: runner.os == 'Linux'
-        run: mcpp build -p xdesk-app
+        run: mcpp build --workspace
 
       # Every case (mtest's set `full`), as one group per job: a job's gate judges the ledgers whose
       # hosts it is (requirements on Linux, windows.txt on Windows) and notes the others.

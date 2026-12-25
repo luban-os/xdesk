@@ -24,13 +24,13 @@ kind = "lib"
 
 [dependencies]
 xdesk-base   = { path = "../base" }
-mcpplibs.os = "0.4.14"
-luban.i18n = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }
+mcpplibs.os = "0.4.22"
+luban.i18n = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
 xdesk-layout = { path = "../layout" }
-opensal.opensal    = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }
-openbus.openbus    = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }
-luban.telemetry  = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }
-luban.xbus       = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }
+opensal.opensal    = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
+openbus.openbus    = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
+luban.telemetry  = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
+luban.xbus       = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
 # xdesk.draw's text: stable releases (libraries no user meets).
 compat.freetype = "2.13.3"
 compat.harfbuzz = "14.3.0"

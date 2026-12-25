@@ -20,7 +20,7 @@ version   = "0.1.0"
 kind = "lib"
 
 [dependencies]
-luban.i18n = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }
+luban.i18n = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
 
 [build]
 sources = ["src/apps/*.cpp*", "src/config/*.cpp*", "src/scenes/*.cpp*", "src/words/*.cpp*"]

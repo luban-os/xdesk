@@ -146,3 +146,42 @@ XDESK-ICONS
 # and its own engine (xdesk --wallpaper-engine) drawing classic scenes of mathematics, physics and
 # graphics on the CPU, following the pointer, paused when told (design 2026-10-24 §9.7, J68)
 XDESK-WALLPAPER
+
+# The window, opensal-wlr, cursorkit and tray came from Luban OS with their cases.
+
+# the Luban pointer theme is cursorkit text the window carries: it parses, draws every kCursors
+# shape but none, every alias names one of them, and a malformed theme is refused with its line
+CURSOR-THEME
+
+# a shape is drawn at exactly the size asked (24, 30, 36, 48, 60, 72 px and between) with no
+# resampling: its hotspot scales with it, it covers the same share of its image at every size, and
+# the arrow's tail leans 25 to 30 degrees from upright
+CURSOR-RENDER
+
+# cursor-make writes an Xcursor theme (one file a shape holding every size, premultiplied; a link
+# an alias; index.theme, and the default theme inheriting it on request)
+CURSOR-XCURSOR
+
+# a pointer shaken (four turns within 0.6 s, faster than 1800 px/s, over 700 px) is told apart
+# from one moved, circled or trembling, and a press, a lock or a hidden pointer ends it
+CURSOR-SHAKE
+
+# Luban OS has an icon in the system's status area -- StatusNotifierItem and DBusMenu on Linux,
+# the notification area on Windows, the menu bar on macOS -- with its systems in its menu, and the
+# system's notifications; what is chosen reaches the app
+LUBAN-OS-TRAY
+
+# opensal-wlr shows a wlroots compositor's output as an opensal surface through its standard
+# protocols only: screencopy into shared memory (the whole output first, then what it says
+# changed, opaque), keys as evdev codes on a US keymap with the modifiers beside them (a host's
+# repeat is not repeated), the pointer absolute on the output, the window's size as a custom mode;
+# a compositor without screencopy is said so; a session is a wayland-sessions file with
+# X-Opensal-Interfaces
+LUBAN-DESKTOP-WLR
+
+# a desktop without a shell of its own (its session file's X-Luban-Shell=none) is given the Luban
+# OS window's, through opensal Shell: the applications its session lists (share/applications in
+# its XDG data dirs, field codes dropped, Terminal=true in the default terminal) and its windows
+# (wlr foreign-toplevel), listed whole as they change; the window starts one by its id and brings
+# one forward; a session with its own shell is not given one
+LUBAN-DESKTOP-SHELL

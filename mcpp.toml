@@ -1,8 +1,10 @@
 # xdesk: Luban OS's desktop (design 2026-12-12 supplement one): openwx (the window model it implements),
-# its base and layout, the compositor and the program. A system's session runs it as the index's
+# its base and layout, the compositor and the program; the parts that show a desktop or serve one -- the
+# window, opensal-wlr, cursorkit and tray. A system's session runs the program as the index's
 # luban:xdesk. This root is the tests of the packages (tests/unit) and builds nothing itself.
 [workspace]
-members = ["modules/openwx", "modules/base", "modules/layout", "modules/compositor", "apps/xdesk"]
+members = ["modules/openwx", "modules/base", "modules/layout", "modules/compositor", "modules/window", "modules/opensal-wlr",
+           "modules/cursor", "modules/cursor/tool", "modules/tray", "apps/xdesk"]
 
 [workspace.toolchain]
 default = "gcc@16.1.0"
@@ -27,6 +29,13 @@ nlohmann.json  = "3.12.0"
 openwx         = { path = "modules/openwx" }
 xdesk-base     = { path = "modules/base" }
 xdesk-layout   = { path = "modules/layout" }
+opensal-wlr    = { path = "modules/opensal-wlr" }
+cursorkit      = { path = "modules/cursor" }
+tray           = { path = "modules/tray" }
+mcpplibs.os    = "0.4.22"
 # base, by a commit of its main (D84)
-luban.i18n    = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }
-luban.testkit = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }
+luban.i18n    = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
+luban.testkit = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
+# what the tests of opensal-wlr, cursorkit and tray import, at the commit opensal-wlr and the window name
+opensal.opensal = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
+luban.platform  = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
