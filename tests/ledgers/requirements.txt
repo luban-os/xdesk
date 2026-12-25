@@ -1,0 +1,187 @@
+# xdesk's requirements ([ledger.requirements] of mtest.toml): a case meets one by stating its clause and passing.
+# Entries came from Luban's ledger with the cases that prove them (design 2026-12-11 supplement three).
+
+# xdesk's tiled columns tell their clients they are tiled (they draw to the size given; what a
+# client draws short of it shows the frame), sit inner_gap apart and outer_gap from the edges (gap
+# of before is the inner one), share the output equally until each would be narrower than
+# min_column_width and then scroll with the focused column in view, fill the output in proportion
+# when the widths they were given add up to less, and run sideways or, a workspace set vertical,
+# downwards with the directions turned
+XDESK-TILE-SIZES
+
+# an xdesk window is resized the same way in every arrangement where it can be: a stacked,
+# floating or canvas window by its borders and corners or with Super and the right button
+# anywhere, keeping the size the client allows, and by the client asking (request_resize) as its
+# own frame is dragged; tiled windows by the gaps between columns and between the windows of a
+# column
+XDESK-RESIZE
+
+# xdesk has two switchers: Super+Tab by application (the most recent first, a window count, its
+# windows spread below after a second or Down; let Super go: chosen), Super+` among the focused
+# application's windows, and Alt+Tab, the windows of the workspace where they are to one another,
+# fitted on the output (a long strip folded into rows), the selected one larger and the rest
+# dimmed; Tab goes by recency, arrows by place, a quick Alt+Tab goes to the previous window
+# without showing anything; Escape leaves things as they were
+XDESK-SWITCHERS
+
+# xdesk's settings (Super+I, the launcher, `xdesk msg settings PAGE`) has pages for the displays,
+# the layout (this workspace's arrangement, flow, gaps, the narrowest column, the canvas's minimap
+# and snap), the appearance (accent, background, reduce motion), the keys and about (the system,
+# xdesk, kernel, renderer, displays, CPU, memory, the files, the projects; copied as text); a
+# change takes effect at once and is kept in the person's settings file; the launcher finds its
+# pages and every action, with its keys
+XDESK-SETTINGS
+
+# xdesk.layout places windows without drawing anything: tile (one or two windows share the output,
+# more scroll with the focused one in view, a new one beside the focus, widths through thirds,
+# halves and the whole), floating (centred above, where it is put), the canvas (beside the focus,
+# panned, zoomed around a point up to 1, an overview that fits every window, left back exactly
+# where the view was, or into a chosen window), a layout per workspace; motion by a critically
+# damped spring
+XDESK-LAYOUT
+
+# xdesk.apps reads freedesktop desktop entries (localized Name/Comment by the user's language,
+# hidden and non-application entries skipped, the more specific directory's entry of an id
+# winning), turns Exec into argv without field codes, and searches as a person types (a name's
+# prefix first, then words, then generic names, keywords and comments)
+XDESK-APPS
+
+# a desktop's settings are the profile's defaults ($XDG_DATA_DIRS/xdesk/<profile>.ini, shipped
+# with xdesk), a system's ($XDG_CONFIG_DIRS/xdesk/<profile>.ini, what an edition sets) and a
+# person's own ($XDG_CONFIG_HOME/xdesk/<profile>.ini) over them key by key (a repeated key's list
+# replaced whole); the terminal, what starts with it, gaps, workspaces, colours and the keyboard
+# layout and repeat are set there, the command line winning; what a file gets wrong is said by
+# line and skipped
+XDESK-CONFIG
+
+# xdesk's space x arrangement: tiling, stacking and canvas (with tiled groups on it) per
+# workspace, switched reversibly (back to the same layout), Super+m's chooser, splitting a column
+XDESK-ARRANGEMENTS
+
+# dragging a window previews exactly where it lands in each arrangement, offers sizes when it
+# rests on a target, gaps resize what is either side, and the maximize button offers layouts
+XDESK-DRAG-SNAP
+
+# openwx's model: a workspace is its content times its scale on the plane; the free camera maps
+# world and screen both ways, frames a rect whole, zooms about a point; a pinned window, then the
+# highest layer, then the plane is hit; a new workspace takes the smallest free number; a new
+# window goes to the current workspace (workspace view) or the workspace at the view's centre,
+# else the plane (WuXian view)
+WUXIAN-MODEL
+
+# wuxian.json version 1 reads back as written (the implementation's layout untouched, unknown
+# fields ignored, unknown flags kept); another version or a malformed file is said, never an empty
+# state; validate names every broken rule
+WUXIAN-STATE
+
+# workspaces are numbered regions of WuXian: made with the smallest free number right of the
+# others, or by going to a number (removed again when left as made); removed with their windows
+# free on the plane where they were; the last one stays; a rule, colour, flow and scale each
+WUXIAN-WORKSPACES
+
+# the workspace view shows the current workspace 1:1 whatever its scale; the WuXian view shows
+# every workspace scaled and the free windows, through a camera that pans, zooms and frames; a new
+# window there goes to the workspace at the view's centre or the plane; back to the workspace
+# view, the focused workspace is current; the locked camera shows the workspace as the workspace
+# view does
+WUXIAN-VIEWS
+
+# a drag is read off the arrangement as it was picked up: its own place is no drop, another
+# window's zones swap, split or make a column, edges and gaps make a column; nothing moves until
+# it is let go; the preview gives its kept place, the target, the half, the line and the frame it
+# gets; in the WuXian view it goes to the top-most workspace under the pointer by its rule, or
+# onto the plane
+WUXIAN-DRAG
+
+# xdesk.layout passes every case of openwx.conformance
+WUXIAN-CONFORMANCE
+
+# in the WuXian view a workspace collapses to its label strip (its windows neither shown nor hit)
+# and a free window to its title bar at the camera's zoom (not hit below it, no input); openwx's
+# state keeps a workspace's `collapsed` and a free window's `collapsed` flag, and both read back
+WUXIAN-COLLAPSE
+
+# an item (a workspace or a free window on the plane; a stacked workspace's window) of which
+# nothing shows on the screen is covered, an item off the screen is not; the top-most item over
+# its centre carries its bookmark (at its right edge, at most five then +N); hovering outlines the
+# covered item, clicking raises and focuses it; bookmarks are hidden while something is dragged or
+# the view moves and can be turned off; computing them for a hundred items stays within a frame
+WUXIAN-BOOKMARKS
+
+# xdesk's words go through the i18n kit (the mechanism xlings.i18n is built on): its text is
+# English where it is used, every word it shows has its Chinese in xdesk's catalogue (a scan of
+# its sources finds none missing), the catalogues check clean, and the language is the kit's
+# (Chinese read as Chinese, English as itself)
+XDESK-WORDS
+
+# xdesk sends a frame's damage as at most eight rectangles, the nearest merged (every damaged
+# pixel in one), not the whole frame for a handful of small changes
+XDESK-DAMAGE
+
+# a stacked window may be partly off the output -- its title bar on it and at least 64 pixels (a
+# quarter of it, if less) across -- by one rule the arrangement and a drag share (design
+# 2026-10-24 §9.1, J61)
+XDESK-STACK-OFFSCREEN
+
+# a stacked window dragged into the output's edge band shows the half, the quarter or the whole
+# output it would take and takes it when let go; picked up again it is free at the size it had
+# before, under the pointer (design 2026-10-24 §9.2, J62)
+XDESK-STACK-EDGE-SNAP
+
+# a collapsed free window (the WuXian view's) is moved without its size changing, unfolds to the
+# size it had, and its title bar says it: a fold mark (▸ folded, ▾ unfolded) that toggles it, a
+# darker bar with a line under it and 'collapsed' after its title (design 2026-10-24 §9.3, J63,
+# J64)
+XDESK-COLLAPSE-KEEPS-SIZE
+
+# applications show their icons in the launcher, title bars, bookmarks and switchers -- Icon=, a
+# theme's PNG, a scalable SVG drawn at the size shown, the pixmaps -- and an initial on a colour
+# when there is none (design 2026-10-24 §9.5, J66)
+XDESK-ICONS
+
+# the desktop has a wallpaper -- a colour, a gradient or a picture (fill, fit, tile, centre), for
+# every workspace or one of its own; on the WuXian plane anchored on the plane and moved and
+# scaled with the camera; any wallpaper program on the background layer (wlr-layer-shell); its
+# camera and run/pause said on the bus (a window covering the screen, five minutes without input);
+# and its own engine (xdesk --wallpaper-engine) drawing classic scenes of mathematics, physics and
+# graphics on the CPU, following the pointer, paused when told (design 2026-10-24 §9.7, J68)
+XDESK-WALLPAPER
+
+# The window, opensal-wlr, cursorkit and tray came from Luban OS with their cases.
+
+# the Luban pointer theme is cursorkit text the window carries: it parses, draws every kCursors
+# shape but none, every alias names one of them, and a malformed theme is refused with its line
+CURSOR-THEME
+
+# a shape is drawn at exactly the size asked (24, 30, 36, 48, 60, 72 px and between) with no
+# resampling: its hotspot scales with it, it covers the same share of its image at every size, and
+# the arrow's tail leans 25 to 30 degrees from upright
+CURSOR-RENDER
+
+# cursor-make writes an Xcursor theme (one file a shape holding every size, premultiplied; a link
+# an alias; index.theme, and the default theme inheriting it on request)
+CURSOR-XCURSOR
+
+# a pointer shaken (four turns within 0.6 s, faster than 1800 px/s, over 700 px) is told apart
+# from one moved, circled or trembling, and a press, a lock or a hidden pointer ends it
+CURSOR-SHAKE
+
+# Luban OS has an icon in the system's status area -- StatusNotifierItem and DBusMenu on Linux,
+# the notification area on Windows, the menu bar on macOS -- with its systems in its menu, and the
+# system's notifications; what is chosen reaches the app
+LUBAN-OS-TRAY
+
+# opensal-wlr shows a wlroots compositor's output as an opensal surface through its standard
+# protocols only: screencopy into shared memory (the whole output first, then what it says
+# changed, opaque), keys as evdev codes on a US keymap with the modifiers beside them (a host's
+# repeat is not repeated), the pointer absolute on the output, the window's size as a custom mode;
+# a compositor without screencopy is said so; a session is a wayland-sessions file with
+# X-Opensal-Interfaces
+LUBAN-DESKTOP-WLR
+
+# a desktop without a shell of its own (its session file's X-Luban-Shell=none) is given the Luban
+# OS window's, through opensal Shell: the applications its session lists (share/applications in
+# its XDG data dirs, field codes dropped, Terminal=true in the default terminal) and its windows
+# (wlr foreign-toplevel), listed whole as they change; the window starts one by its id and brings
+# one forward; a session with its own shell is not given one
+LUBAN-DESKTOP-SHELL

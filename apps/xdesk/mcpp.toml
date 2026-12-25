@@ -1,0 +1,24 @@
+# xdesk: one desktop session -- the compositor, its shell and its settings
+# (share/xdesk/xdesk.ini: WuXian's workspaces, tiled or free), an opensal consumer whose standard input and output are opensal.wire (Luban OS
+# desktop part 2 §2).
+[package]
+namespace = "xdesk"
+name      = "xdesk-app"
+version   = "0.1.0"
+
+[targets.xdesk]
+kind = "bin"
+main = "src/main.cpp"
+
+[dependencies]
+xdesk-compositor = { path = "../../modules/compositor" }
+opensal.opensal          = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
+xdesk-base       = { path = "../../modules/base" }
+mcpplibs.os      = "0.4.22"
+luban.telemetry        = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
+luban.xbus             = { git = "https://github.com/luban-os/base.git", rev = "f271d81179af81d887631957d108695c8603bfc0" }
+
+[build]
+# What wlroots' package links and xdesk does not call stays out of NEEDED
+# (libEGL, libGLESv2 and libgbm stay: the GLES renderer, chosen at start).
+ldflags = ["-Wl,--as-needed"]
