@@ -2,7 +2,7 @@
 # its base and layout, the compositor and the program. A system's session runs it as the index's
 # luban:xdesk. This root is the tests of the packages (tests/unit) and builds nothing itself.
 [workspace]
-members = ["openwx", "base", "layout", "compositor", "app"]
+members = ["modules/openwx", "modules/base", "modules/layout", "modules/compositor", "apps/xdesk"]
 
 [workspace.toolchain]
 default = "gcc@16.1.0"
@@ -24,9 +24,9 @@ discover = ["tests/**/*.cpp"]
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
 nlohmann.json  = "3.12.0"
-openwx         = { path = "openwx" }
-xdesk-base     = { path = "base" }
-xdesk-layout   = { path = "layout" }
+openwx         = { path = "modules/openwx" }
+xdesk-base     = { path = "modules/base" }
+xdesk-layout   = { path = "modules/layout" }
 # base, by a commit of its main (D84)
 luban.i18n    = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }
 luban.testkit = { git = "https://github.com/luban-os/base.git", rev = "c89595759fc8648e52226e0bac42d305a2609b69" }

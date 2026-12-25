@@ -6,11 +6,11 @@ surfaces, so it does not depend on one display server. C++23 modules; the progra
 
 | Package | What |
 |---|---|
-| `openwx/` | the window model the desktop implements (a specification on its way to openlifa) |
-| `base/` | `xdesk-base`: apps, config, scenes, words, drawing |
-| `layout/` | `xdesk-layout`: tiling and its columns |
-| `compositor/` | `xdesk-compositor`: the wlroots compositor that speaks opensal.wire |
-| `app/` | `xdesk`: the program a session runs (index: `luban:xdesk`) |
+| `modules/openwx` | the window model the desktop implements (a specification on its way to openlifa) |
+| `modules/base` | `xdesk-base`: apps, config, scenes, words |
+| `modules/layout` | `xdesk-layout`: tiling and its columns |
+| `modules/compositor` | `xdesk-compositor`: the wlroots compositor that speaks opensal.wire, its drawing and shell |
+| `apps/xdesk` | `xdesk`: the program a session runs (index: `luban:xdesk`) |
 
 What it shares with Luban OS comes from [base](https://github.com/luban-os/base) (`opensal`,
 `openbus`, `luban.xbus`, `luban.telemetry`, `luban.i18n`, `luban.testkit`).

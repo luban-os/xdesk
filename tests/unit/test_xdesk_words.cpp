@@ -20,7 +20,7 @@ UTest XdeskWords__EveryWordTheDesktopShowsHasItsChineseAndTheCataloguesCheckClea
     const std::regex call(R"re(luban::i18n::trf?\(\s*"((?:[^"\\]|\\.)*)")re");
     std::vector<std::string> missing;
     const auto root = fs::current_path();
-    expect(fatal(static_cast<bool>(fs::exists(root / "compositor")))) << "run from the repository's root";
+    expect(fatal(static_cast<bool>(fs::exists(root / "modules" / "compositor")))) << "run from the repository's root";
     for (const auto& e : fs::recursive_directory_iterator(root)) {
         const auto top = *e.path().lexically_relative(root).begin();
         if (top == "tests" || top == "target" || top == ".git") continue;

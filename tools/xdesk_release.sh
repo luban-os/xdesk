@@ -21,8 +21,8 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 project="$(cd "$here/.." && pwd)"
 fail() { echo "[xdesk] $*" >&2; exit 1; }
 
-version="$(sed -n 's/.*VERSION = "\([^"]*\)".*/\1/p' "$project/src/core/config.cppm" | head -1)"
-[[ -n "$version" ]] || fail "no version in src/core/config.cppm"
+version="$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' "$project/apps/xdesk/mcpp.toml" | head -1)"
+[[ -n "$version" ]] || fail "no version in apps/xdesk/mcpp.toml"
 arch="$(uname -m)"; [[ "$arch" == arm64 ]] && arch=aarch64
 binary="${1:-}"
 if [[ -z "$binary" ]]; then
@@ -81,10 +81,10 @@ for f in "$out/bin/xdesk" "$out"/libexec/lib/*; do
 done
 readelf -l "$out/bin/xdesk" | grep -q "interpreter: $loader" || fail "the loader is not $loader"
 
-cp "$project"/luban/xdesk/app/share/wayland-sessions/*.desktop "$out/share/wayland-sessions/"
-cp "$project"/luban/xdesk/app/share/applications/*.desktop "$out/share/applications/"
+cp "$project"/apps/xdesk/share/wayland-sessions/*.desktop "$out/share/wayland-sessions/"
+cp "$project"/apps/xdesk/share/applications/*.desktop "$out/share/applications/"
 # Its settings' defaults (xdesk.config reads them from $XDG_DATA_DIRS/xdesk).
-cp "$project"/luban/xdesk/app/share/xdesk/*.ini "$out/share/xdesk/"
+cp "$project"/apps/xdesk/share/xdesk/*.ini "$out/share/xdesk/"
 
 # Fonts of its own, so it has text in any root (a root's share/fonts is the
 # root's): DejaVu Sans and WenQuanYi Zen Hei, from the published labwc-desktop

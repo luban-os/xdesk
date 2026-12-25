@@ -24,3 +24,10 @@ The model, the rules, the state format and the advisory interaction are
 an implementation's adapter. It depends on nothing but the C++ standard library.
 
 Implementations: xdesk (its layout engine, `xdesk.layout`).
+
+In `src/`: `openwx.cppm`, `openwx.cpp` (the model), `state.cpp` (`wuxian.json`), `conformance/`
+(`openwx.conformance`).
+
+## Test
+
+`tests/unit/test_openwx.cpp`: `mcpp test --workspace`.

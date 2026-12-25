@@ -7,7 +7,9 @@
 - **Dependencies**: the standard library, mcpp-index's libraries, base (by git and branch until it is
   released); never xlings or Luban (`tools/lint.sh`, layers). A system's session takes the desktop
   from the index (`luban:xdesk`), not by linking.
-- **C headers** only in a package's native binding (`*/src/native`); no preprocessor branch elsewhere.
+- **C headers** only in a package's native binding (`modules/*/src/native`); no preprocessor branch elsewhere.
+- **One package for one part**, beneath `modules/`, the program in `apps/`; beside every `mcpp.toml` (tests excepted) a
+  `README.md`, and no README has more than 50 lines (`tools/lint.sh`, layout).
 - **Words** go through `luban.i18n`; every word the desktop shows has its Chinese (tests/unit).
 - **Tests** are mcpplibs.mtest programs (`tests/unit`) with `clause{"ID"}` over `tests/ledgers/`.
 - **Privacy**: nothing identifies a person (`tools/lint.sh`).
